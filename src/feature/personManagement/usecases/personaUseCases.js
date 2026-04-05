@@ -50,6 +50,10 @@ export class PersonUseCases {
     return person;
   }
 
+  async getAllPersons() {
+    return await this.personRepo.findAll();
+  }
+
   async updatePerson(id, data) {
     const person = new Person(data);
     return await this.personRepo.update(id, person);
