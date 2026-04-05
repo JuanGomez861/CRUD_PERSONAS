@@ -33,7 +33,9 @@ export class PersonRepositoryPG extends IPersonRepository {
 
   // Obtiene todas las personas
   async findAll() {
-    throw new Error("Method not implemented");
+    const pool = this.db.getPool();
+    const result = await pool.query(`SELECT * FROM persona`);
+    return result.rows;
   }
 
   // Actualiza los datos de una persona por su ID
