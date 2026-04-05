@@ -2,12 +2,17 @@
 
 export class PersonController {
   constructor(personaUseCases) {
-    this.personaUseCases = personaUseCases;  // Caso de uso de Persona
+    this.personaUseCases = personaUseCases;
+    this.createPerson = this.createPerson.bind(this);
   }
 
-  // Crear una nueva persona
   async createPerson(req, res) {
-    // Método aún no implementado
+    try {
+      const person = await this.personaUseCases.createPerson(req.body);
+      res.status(201).json(person);
+    } catch (error) {
+      res.status(400).json({ message: error.message });
+    }
   }
 
   // Obtener una persona por su ID
