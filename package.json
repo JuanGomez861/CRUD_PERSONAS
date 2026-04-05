@@ -1,6 +1,26 @@
 {
   "dependencies": {
+    "dotenv": "^17.4.1",
     "express": "^5.2.1",
     "pg": "^8.20.0"
-  }
+  },
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon --watch src --ext js --exec 'node src/app.js'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@github-personal:JuanGomez861/CRUD_PERSONAS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
 }
