@@ -4,6 +4,8 @@ export class PersonController {
   constructor(personaUseCases) {
     this.personaUseCases = personaUseCases;
     this.createPerson = this.createPerson.bind(this);
+    this.getPerson    = this.getPerson.bind(this);
+    this.getAllPersons = this.getAllPersons.bind(this);
   }
 
   async createPerson(req, res) {
@@ -15,14 +17,23 @@ export class PersonController {
     }
   }
 
-  // Obtener una persona por su ID
   async getPerson(req, res) {
-    // Método aún no implementado
+    try {
+      const person = await this.personaUseCases.getPerson(req.params.id);
+      res.json(person);
+    } catch (error) {
+      const status = error.message === "Persona no encontrada" ? 404 : 400;
+      res.status(status).json({ message: error.message });
+    }
   }
 
-  // Obtener todas las personas
   async getAllPersons(req, res) {
-    // Método aún no implementado
+    try {
+      const persons = await this.personaUseCases.getAllPersons();
+      res.json(persons);
+    } catch (error) {
+      res.status(500).json({ message: error.message });
+    }
   }
 
   // Actualizar una persona
