@@ -3,7 +3,7 @@
 import express from "express";
 import bodyParser from "body-parser";
 import dotenv from "dotenv"; // Importamos dotenv para cargar las variables de entorno
-import container from "./container.js";  // Importamos el contenedor de dependencias
+import { buildContainer } from "./container.js";  // Importamos el contenedor de dependencias
 import { personRoutes } from "./feature/personManagement/infrastructure/API/PersonRoutes.js";  // Rutas de persona
 import { Bd } from "./shared/DataBase/bd.js";  // Importamos la clase Bd
 
@@ -29,7 +29,8 @@ async function startServer() {
     await db.connect(); // Esto asegura que la base de datos esté lista
     await db.initialize(); // Crea las tablas si no existen
 
-    // Usamos el contenedor para obtener las dependencias necesarias
+    // Construimos el contenedor con el db ya conectado
+    const container = buildContainer(db);
     const personaController = container.resolve("personaController");
 
     // Middleware para parsear el cuerpo de la solicitud

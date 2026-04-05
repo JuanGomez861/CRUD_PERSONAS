@@ -3,14 +3,22 @@
 import { IPersonRepository } from "../domain/IPersonRepository.js";
 
 export class PersonRepositoryPG extends IPersonRepository {
-  constructor(pool) {
+  constructor(db) {
     super();
-    this.pool = pool; // Pool de conexiones a la base de datos
+    this.db = db; // Instancia Bd — el pool se obtiene después de conectar
   }
 
   // Crea una persona en la base de datos
   async create(person) {
-    throw new Error("Method not implemented");
+    const pool = this.db.getPool();
+    const { firstName, lastName, email, birthDate } = person;
+    const result = await pool.query(
+      `INSERT INTO persona (first_name, last_name, email, birth_date)
+       VALUES ($1, $2, $3, $4)
+       RETURNING *`,
+      [firstName, lastName, email, birthDate]
+    );
+    return result.rows[0];
   }
 
   // Encuentra una persona por su ID

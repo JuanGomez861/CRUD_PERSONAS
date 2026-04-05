@@ -20,12 +20,17 @@ class Container {
   }
 }
 
-// Crear una instancia del contenedor
-const container = new Container();
+// Construye el contenedor con la instancia db ya conectada
+export function buildContainer(db) {
+  const container = new Container();
 
-// Registrar todas las dependencias en el contenedor
-container.register("personaRepo", new PersonRepositoryPG(container.resolve("pool")));
-container.register("personaUseCases", new PersonUseCases(container.resolve("personaRepo")));
-container.register("personaController", new PersonController(container.resolve("personaUseCases")));
+  const personaRepo = new PersonRepositoryPG(db);
+  const personaUseCases = new PersonUseCases(personaRepo);
+  const personaController = new PersonController(personaUseCases);
 
-export default container;
+  container.register("personaRepo", personaRepo);
+  container.register("personaUseCases", personaUseCases);
+  container.register("personaController", personaController);
+
+  return container;
+}
