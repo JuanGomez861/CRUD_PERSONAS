@@ -27,6 +27,7 @@ async function startServer() {
   try {
     // Intentamos conectar a la base de datos
     await db.connect(); // Esto asegura que la base de datos esté lista
+    await db.initialize(); // Crea las tablas si no existen
 
     // Usamos el contenedor para obtener las dependencias necesarias
     const personaController = container.resolve("personaController");

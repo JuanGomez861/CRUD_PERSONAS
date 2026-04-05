@@ -58,4 +58,18 @@ export class Bd {
     }
     return this.pool;
   }
+
+  async initialize() {
+    const pool = this.getPool();
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS persona (
+        id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        first_name VARCHAR(100) NOT NULL,
+        last_name  VARCHAR(100) NOT NULL,
+        email      VARCHAR(255) NOT NULL UNIQUE,
+        birth_date DATE NOT NULL
+      );
+    `);
+    console.log("✅ Tabla 'persona' verificada/creada");
+  }
 }
