@@ -42,7 +42,12 @@ export class PersonUseCases {
   }
 
   async getPerson(id) {
-    return await this.personRepo.findById(id);
+    if (!id) throw new Error("El id es obligatorio");
+
+    const person = await this.personRepo.findById(id);
+    if (!person) throw new Error("Persona no encontrada");
+
+    return person;
   }
 
   async updatePerson(id, data) {
